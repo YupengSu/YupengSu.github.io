@@ -7,9 +7,9 @@
 
 
 # Research Interests
-**Efficient Pre-training / Post-training Optimization for Large Language Models:** focusing on quantization, sparsification, and low-rank decomposition techniques to improve training and inference efficiency.
+**Algorithms and Systems for Efficient Large Language Models:** Efficient training through optimizers and low-precision pre-training, efficient inference via quantization and sparsity, and efficient reasoning and long-horizon agents with reduced compute, token, and memory overhead.
 
-**High-Performance Computing Infrastructure on GPU / FPGA Architectures:** including compiler optimization and GPU/FPGA kernel adaptation for high-performance, energy-efficient inference and practical edge deployment.
+**Hardware-Software Co-design and Edge Acceleration:** Hardware-aware compression and accelerator co-design for energy-efficient edge deployment of large language models.
 
 # Education
 ## **University of California, Santa Barbara**, PhD in Computer Science -- CA, USA
@@ -31,11 +31,21 @@ Sept 2021 – July 2025
 # Publications
 ## **ReFold: Training-Free Reversible Inter-Turn Context Folding for Long-Horizon Agents**
 
-Sept 2026
+Dec 2026
 
 **Yupeng Su**, Jiayi Tian, Zheng Zhang, Souvik Kundu
 
-[arxiv.org/abs/2610.07863](https://arxiv.org/abs/2610.07863) (Under Review)
+[arxiv.org/abs/2610.07863](https://arxiv.org/abs/2610.07863) (ICLR, 2027)
+
+
+
+## **Training Specialist LLMs on Your Phone: Forward-Only Optimization via Block-Spectral Coordinates**
+
+Nov 2026
+
+Liyan Tan, Yequan Zhao, Ziyue Liu, **Yupeng Su**, Ruijie Zhang, Zheng Zhang
+
+[arxiv.org/abs/2611.04797](https://arxiv.org/abs/2611.04797) (Under Review)
 
 
 
@@ -45,7 +55,7 @@ July 2026
 
 **Yupeng Su**, Ruijie Zhang, Ziyue Liu, Yequan Zhao, Zheng Zhang
 
-[arxiv.org/abs/2605.11396](https://arxiv.org/abs/2605.11396) (CoLM, 2026)
+[arxiv.org/abs/2605.11396](https://arxiv.org/abs/2605.11396) (COLM, 2026)
 
 
 
@@ -55,7 +65,7 @@ July 2026
 
 Jiayi Tian, **Yupeng Su**, Ryan Solgi, Souvik Kundu, Zheng Zhang
 
-[arxiv.org/abs/2604.16694](https://arxiv.org/abs/2604.16694) (CoLM, 2026)
+[arxiv.org/abs/2604.16694](https://arxiv.org/abs/2604.16694) (COLM, 2026)
 
 
 
@@ -121,11 +131,11 @@ He Xiao, Runming Yang, Qingyao Yang, Wendong Xu, Zhen Li, **Yupeng Su**, Zhengwu
 
 ## **Quantization Meets Reasoning: Exploring and Mitigating Degradation of Low-Bit LLMs in Mathematical Reasoning**
 
-Jan 2025
+May 2025
 
 Zhen Li\*, **Yupeng Su**\*, Songmiao Wang, Runming Yang, Congkai Xie, Aofan Liu, Ming Li, Jiannong Cao, Yuan Xie, Ngai Wong, Hongxia Yang
 
-[arxiv.org/abs/2501.03035](https://arxiv.org/abs/2501.03035) (Under Review (*Equal Contribution))
+[arxiv.org/abs/2505.11574](https://arxiv.org/abs/2505.11574) (Under Review (*Equal Contribution))
 
 
 
@@ -150,27 +160,31 @@ Ziyi Guan, Hantao Huang, **Yupeng Su**, Hong Huang, Ngai Wong, Hao Yu
 
 
 # Experience
-## **Student Research Assistant**, Prof. Hongxia Yang's Lab @ PolyU -- Hong Kong, China
+## **Graduate Student Researcher and Teaching Assistant**, University of California, Santa Barbara -- Santa Barbara, CA, USA
 
-Nov 2024 – May 2025
+Sept 2025 – present
 
-- Investigated the effects of compression on reasoning and explored data-driven strategies for restoration.
+- Conducting research on efficient large language model training, inference, and long-horizon agents under Prof. Zheng Zhang.
 
-
-
-## **Student Research Assistant**, Next Gen AI (NGai) Lab @ HKU -- Hong Kong, China
-
-Aug 2024 – Feb 2025
-
-- Contributed to lightweight networks for efficient inference under specified computing architectures.
+- Teaching Assistant for CS 111 and CS 24.
 
 
 
-## **Summer Intern**, High Performance Integrated Circuit Design Lab @ SUSTech -- China
+## **Research Assistant**, The University of Hong Kong -- Hong Kong SAR
+
+Sept 2024 – May 2025
+
+- In collaboration with The Hong Kong Polytechnic University.
+
+- Investigated low-bit quantization and lightweight architectures for efficient inference and mathematical reasoning restoration.
+
+
+
+## **Research Intern**, Southern University of Science and Technology -- Shenzhen, China
 
 June 2024 – Sept 2024
 
-- Implemented end-to-end pipelines for compressing, optimizing, and deploying models for efficient devices.
+- Implemented end-to-end pipelines for compressing, optimizing, and deploying models on resource-constrained edge devices.
 
 - Published **EdgeLLM** based on the project and its results.
 
