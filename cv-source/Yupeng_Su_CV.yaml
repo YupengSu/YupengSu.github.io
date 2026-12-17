@@ -14,8 +14,8 @@ cv:
       username: yupeng-su
   sections:
     Research Interests:
-      - "**Efficient Pre-training / Post-training Optimization for Large Language Models:** focusing on quantization, sparsification, and low-rank decomposition techniques to improve training and inference efficiency."
-      - "**High-Performance Computing Infrastructure on GPU / FPGA Architectures:** including compiler optimization and GPU/FPGA kernel adaptation for high-performance, energy-efficient inference and practical edge deployment."
+      - "**Algorithms and Systems for Efficient Large Language Models:** Efficient training through optimizers and low-precision pre-training, efficient inference via quantization and sparsity, and efficient reasoning and long-horizon agents with reduced compute, token, and memory overhead."
+      - "**Hardware-Software Co-design and Edge Acceleration:** Hardware-aware compression and accelerator co-design for energy-efficient edge deployment of large language models."
     education:
       - institution: University of California, Santa Barbara
         area: Computer Science
@@ -42,8 +42,19 @@ cv:
           - Zheng Zhang
           - Souvik Kundu
         url: https://arxiv.org/abs/2610.07863
+        journal: "ICLR, 2027"
+        date: 2026-12
+      - title: "Training Specialist LLMs on Your Phone: Forward-Only Optimization via Block-Spectral Coordinates"
+        authors:
+          - Liyan Tan
+          - Yequan Zhao
+          - Ziyue Liu
+          - "**Yupeng Su**"
+          - Ruijie Zhang
+          - Zheng Zhang
+        url: https://arxiv.org/abs/2611.04797
         journal: "Under Review"
-        date: 2026-09
+        date: 2026-11
       - title: "MuonQ: Enhancing Low-Bit Muon Quantization via Directional Fidelity Optimization"
         authors:
           - "**Yupeng Su**"
@@ -52,7 +63,7 @@ cv:
           - Yequan Zhao
           - Zheng Zhang
         url: https://arxiv.org/abs/2605.11396
-        journal: "CoLM, 2026"
+        journal: "COLM, 2026"
         date: 2026-07
       - title: "RankGuide: Tensor-Rank-Guided Routing and Steering for Efficient Reasoning"
         authors:
@@ -62,7 +73,7 @@ cv:
           - Souvik Kundu
           - Zheng Zhang
         url: https://arxiv.org/abs/2604.16694
-        journal: "CoLM, 2026"
+        journal: "COLM, 2026"
         date: 2026-07
       - title: "Muon²: Boosting Muon via Adaptive Second-Moment Preconditioning"
         authors:
@@ -157,9 +168,9 @@ cv:
           - Yuan Xie
           - Ngai Wong
           - Hongxia Yang
-        url: https://arxiv.org/abs/2501.03035
+        url: https://arxiv.org/abs/2505.11574
         journal: "Under Review (*Equal Contribution)"
-        date: 2025-01
+        date: 2025-05
       - title: "EdgeLLM: A Highly Efficient CPU-FPGA Heterogeneous Edge Accelerator for Large Language Models"
         authors:
           - Mingqiang Huang
@@ -184,27 +195,29 @@ cv:
         journal: "IEEE/ACM DAC, 2024"
         date: 2024-06
     experience:
-      - company: Prof. Hongxia Yang's Lab @ PolyU
-        position: Student Research Assistant
-        location: Hong Kong, China
-        start_date: 2024-11
+      - company: University of California, Santa Barbara
+        position: Graduate Student Researcher and Teaching Assistant
+        location: Santa Barbara, CA, USA
+        start_date: 2025-09
+        end_date: present
+        highlights:
+          - "Conducting research on efficient large language model training, inference, and long-horizon agents under Prof. Zheng Zhang."
+          - "Teaching Assistant for CS 111 and CS 24."
+      - company: The University of Hong Kong
+        position: Research Assistant
+        location: Hong Kong SAR
+        start_date: 2024-09
         end_date: 2025-05
         highlights:
-          - "Investigated the effects of compression on reasoning and explored data-driven strategies for restoration."
-      - company: Next Gen AI (NGai) Lab @ HKU
-        position: Student Research Assistant
-        location: Hong Kong, China
-        start_date: 2024-08
-        end_date: 2025-02
-        highlights:
-          - "Contributed to lightweight networks for efficient inference under specified computing architectures."
-      - company: High Performance Integrated Circuit Design Lab @ SUSTech
-        position: Summer Intern
-        location: China
+          - "In collaboration with The Hong Kong Polytechnic University."
+          - "Investigated low-bit quantization and lightweight architectures for efficient inference and mathematical reasoning restoration."
+      - company: Southern University of Science and Technology
+        position: Research Intern
+        location: Shenzhen, China
         start_date: 2024-06
         end_date: 2024-09
         highlights:
-          - "Implemented end-to-end pipelines for compressing, optimizing, and deploying models for efficient devices."
+          - "Implemented end-to-end pipelines for compressing, optimizing, and deploying models on resource-constrained edge devices."
           - "Published **EdgeLLM** based on the project and its results."
 design:
   theme: engineeringresumes
