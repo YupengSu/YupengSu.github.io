@@ -1,16 +1,120 @@
-# Publications, newest first (the page lists the papers with a preview first).
+# Publications grouped by Efficient AI track (newest first within each track).
+# track: training | inference | agents | codesign
 # venue: the short badge (venue and year); venue_full: its tooltip.
-# award / status: an optional tag after the badge ("Oral", "Under review").
+# award / status: an optional tag before the links ("Oral", "Under review").
 # first_author: true -> star; "*" after a name marks equal contribution.
-# preview: muonq | barber | refold -> the entry shows its project page's title art (only papers with a project page).
-# image: optional thumbnail (not shown by the current layout).
+# preview: muonq | barber | refold -> featured with project-page title art.
 
-- title: "ReFold: Training-Free Reversible Inter-Turn Context Folding for Long-Horizon Agents"
-  authors: "Yupeng Su, Jiayi Tian, Zheng Zhang, Souvik Kundu"
+# --- Efficient Training ---
+- title: "MuonQ: Enhancing Low-Bit Muon Quantization via Directional Fidelity Optimization"
+  authors: "Yupeng Su, Ruijie Zhang, Ziyue Liu, Yequan Zhao, Zheng Zhang"
+  track: training
+  venue: "COLM 2026"
+  venue_full: "Conference on Language Modeling (COLM)"
+  year: 2026
+  first_author: true
+  preview: muonq
+  links:
+    paper: "https://arxiv.org/abs/2605.11396"
+    code: "https://github.com/YupengSu/MuonQ"
+    project: "https://yupengsu.github.io/MuonQ/"
+
+- title: "Muon²: Boosting Muon via Adaptive Second-Moment Preconditioning"
+  authors: "Ziyue Liu, Ruijie Zhang, Zhengyang Wang, Yequan Zhao, Yupeng Su, Zi Yang, Zheng Zhang"
+  track: training
+  venue: "EMNLP 2026"
+  venue_full: "Conference on Empirical Methods in Natural Language Processing (EMNLP)"
+  award: "Oral"
+  year: 2026
+  first_author: false
+  links:
+    paper: "https://arxiv.org/abs/2604.09967"
+
+- title: "Training Specialist LLMs on Your Phone: Forward-Only Optimization via Block-Spectral Coordinates"
+  authors: "Liyan Tan, Yequan Zhao, Ziyue Liu, Yupeng Su, Ruijie Zhang, Zheng Zhang"
+  track: training
   venue: "arXiv 2026"
   venue_full: "arXiv preprint"
-  status: "Under review"
   year: 2026
+  first_author: false
+  links:
+    paper: "https://arxiv.org/abs/2611.04797"
+
+- title: "MUON+: Towards More Effective Muon via One Additional Normalization Step for LLM Pre-training"
+  authors: "Ruijie Zhang, Yequan Zhao, Ziyue Liu, Zhengyang Wang, Yupeng Su, Liyan Tan, Zheng Zhang"
+  track: training
+  venue: "arXiv 2026"
+  venue_full: "arXiv preprint"
+  year: 2026
+  first_author: false
+  links:
+    paper: "https://arxiv.org/abs/2602.21545"
+    code: "https://github.com/K1seki221/MuonPlus"
+
+- title: "TEON: Tensorized Orthonormalization Beyond Layer-Wise Muon for Large Language Model Pre-Training"
+  authors: "Ruijie Zhang, Yequan Zhao, Ziyue Liu, Zhengyang Wang, Dongyang Li, Yupeng Su, Sijia Liu, Zheng Zhang"
+  track: training
+  venue: "arXiv 2026"
+  venue_full: "arXiv preprint"
+  year: 2026
+  first_author: false
+  links:
+    paper: "https://arxiv.org/abs/2601.23261"
+
+# --- Efficient Inference ---
+- title: "LLM-Barber: Block-Aware Rebuilder for Sparsity Mask in One-Shot for Large Language Models"
+  authors: "Yupeng Su, Ziyi Guan, Xiaoqun Liu, Tianlai Jin, Dongkuan Wu, Zhengfei Chen, Graziano Chesi, Ngai Wong, Hao Yu"
+  track: inference
+  venue: "ICCAD 2025"
+  venue_full: "IEEE/ACM International Conference on Computer-Aided Design (ICCAD)"
+  year: 2025
+  first_author: true
+  preview: barber
+  links:
+    paper: "https://doi.org/10.1109/ICCAD66269.2025.11240704"
+    pdf: "https://arxiv.org/pdf/2408.10631"
+    code: "https://github.com/YupengSu/LLM-Barber"
+    project: "https://yupengsu.github.io/LLM-Barber/"
+
+- title: "PTQTP: Post-Training Quantization to Trit-Planes for Large Language Models"
+  authors: "He Xiao, Runming Yang, Qingyao Yang, Wendong Xu, Zhen Li, Yupeng Su, Zhengwu Liu, Hongxia Yang, Ngai Wong"
+  track: inference
+  venue: "arXiv 2025"
+  venue_full: "arXiv preprint"
+  year: 2025
+  first_author: false
+  links:
+    paper: "https://arxiv.org/abs/2509.16989"
+    code: "https://github.com/HeXiao-55/PTQTP"
+
+- title: "Quantization Meets Reasoning: Exploring and Mitigating Degradation of Low-Bit LLMs in Mathematical Reasoning"
+  authors: "Zhen Li*, Yupeng Su*, Songmiao Wang, Runming Yang, Congkai Xie, Aofan Liu, Ming Li, Jiannong Cao, Yuan Xie, Ngai Wong, Hongxia Yang"
+  track: inference
+  venue: "arXiv 2025"
+  venue_full: "arXiv preprint"
+  year: 2025
+  first_author: true
+  links:
+    paper: "https://arxiv.org/abs/2505.11574"
+
+- title: "APTQ: Attention-Aware Post-Training Mixed-Precision Quantization for Large Language Models"
+  authors: "Ziyi Guan, Hantao Huang, Yupeng Su, Hong Huang, Ngai Wong, Hao Yu"
+  track: inference
+  venue: "DAC 2024"
+  venue_full: "ACM/IEEE DAC"
+  year: 2024
+  first_author: false
+  links:
+    paper: "https://doi.org/10.1145/3649329.3658498"
+    code: "https://github.com/EasonGZY/AutoAPTQ"
+
+# --- Efficient Reasoning & Agents ---
+- title: "ReFold: Training-Free Reversible Inter-Turn Context Folding for Long-Horizon Agents"
+  authors: "Yupeng Su, Jiayi Tian, Zheng Zhang, Souvik Kundu"
+  track: agents
+  venue: "ICLR 2027"
+  venue_full: "International Conference on Learning Representations (ICLR)"
+  year: 2027
   first_author: true
   preview: refold
   links:
@@ -18,126 +122,35 @@
     code: "https://github.com/YupengSu/ReFold"
     project: "https://yupengsu.github.io/ReFold/"
 
-- title: "MuonQ: Enhancing Low-Bit Muon Quantization via Directional Fidelity Optimization"
-  authors: "Yupeng Su, Ruijie Zhang, Ziyue Liu, Yequan Zhao, Zheng Zhang"
-  venue: "COLM 2026"
-  venue_full: "Conference on Language Modeling (COLM)"
-  year: 2026
-  first_author: true
-  tldr: "Stable 4-bit quantization of Muon optimizer states via pre-quantization normalization, structural decomposition, and μ-law companding."
-  preview: muonq
-  links:
-    paper: "https://arxiv.org/abs/2605.11396"
-    code: "https://github.com/YupengSu/MuonQ"
-    project: "https://yupengsu.github.io/MuonQ/"
-
 - title: "RankGuide: Tensor-Rank-Guided Routing and Steering for Efficient Reasoning"
   authors: "Jiayi Tian, Yupeng Su, Ryan Solgi, Souvik Kundu, Zheng Zhang"
+  track: agents
   venue: "COLM 2026"
   venue_full: "Conference on Language Modeling (COLM)"
   year: 2026
   first_author: false
-  tldr: "Tensor-rank-guided routing and steering between small and large reasoning models, cutting inference latency by up to 1.75x."
   links:
     paper: "https://arxiv.org/abs/2604.16694"
     code: "https://github.com/TTTTTTris/RankGuide"
 
-- title: "Muon²: Boosting Muon via Adaptive Second-Moment Preconditioning"
-  authors: "Ziyue Liu, Ruijie Zhang, Zhengyang Wang, Yequan Zhao, Yupeng Su, Zi Yang, Zheng Zhang"
-  venue: "EMNLP 2026"
-  venue_full: "Conference on Empirical Methods in Natural Language Processing (EMNLP)"
-  award: "Oral"
-  year: 2026
-  first_author: false
-  tldr: "Adam-style adaptive second-moment preconditioning before orthogonalization, with 40% fewer Newton-Schulz iterations and faster convergence."
-  links:
-    paper: "https://arxiv.org/abs/2604.09967"
-
-- title: "MUON+: Towards More Effective Muon via One Additional Normalization Step for LLM Pre-training"
-  authors: "Ruijie Zhang, Yequan Zhao, Ziyue Liu, Zhengyang Wang, Yupeng Su, Liyan Tan, Zheng Zhang"
-  venue: "arXiv 2026"
-  venue_full: "arXiv preprint"
-  year: 2026
-  first_author: false
-  tldr: "A single additional normalization step that makes Muon more effective and stable for large language model pre-training."
-  links:
-    paper: "https://arxiv.org/abs/2602.21545"
-    code: "https://github.com/K1seki221/MuonPlus"
-
-- title: "TEON: Tensorized Orthonormalization Beyond Layer-Wise Muon for Large Language Model Pre-Training"
-  authors: "Ruijie Zhang, Yequan Zhao, Ziyue Liu, Zhengyang Wang, Dongyang Li, Yupeng Su, Sijia Liu, Zheng Zhang"
-  venue: "arXiv 2026"
-  venue_full: "arXiv preprint"
-  year: 2026
-  first_author: false
-  tldr: "Generalizes Muon by modeling network gradients as a structured higher-order tensor, extending orthogonalization beyond individual layers."
-  links:
-    paper: "https://arxiv.org/abs/2601.23261"
-
+# --- Co-design Edge Acceleration ---
 - title: "APTQ+: Attention-FFN-aware Post-Training Quantization for a Layer-wise LLM Accelerator on FPGA"
   authors: "Ziyi Guan, Zhengfei Chen, Dongkuan Wu, Ao Shen, Yifan Guo, Yupeng Su, Graziano Chesi, Mingqiang Huang, Ngai Wong, Hao Yu"
+  track: codesign
   venue: "TCAD 2026"
   venue_full: "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems"
   year: 2026
   first_author: false
-  tldr: "Attention-FFN-aware post-training quantization using second-order Hessian information, paired with a layer-wise LLM accelerator on FPGA."
   links:
     paper: "https://doi.org/10.1109/TCAD.2026.3697679"
     code: "https://github.com/EasonGZY/AutoAPTQ"
 
-- title: "LLM-Barber: Block-Aware Rebuilder for Sparsity Mask in One-Shot for Large Language Models"
-  authors: "Yupeng Su*, Ziyi Guan*, Xiaoqun Liu, Tianlai Jin, Dongkuan Wu, Zhengfei Chen, Graziano Chesi, Ngai Wong, Hao Yu"
-  venue: "ICCAD 2025"
-  venue_full: "IEEE/ACM International Conference on Computer-Aided Design (ICCAD)"
-  year: 2025
-  first_author: true
-  image: "/images/LLM-Barber.jpg"
-  tldr: "Block-aware error optimization with a weight×gradient pruning metric; supports both unstructured and hardware-friendly N:M structured pruning in one shot."
-  preview: barber
-  links:
-    paper: "https://arxiv.org/abs/2408.10631"
-    code: "https://github.com/YupengSu/LLM-Barber"
-    project: "https://yupengsu.github.io/LLM-Barber/"
-
-- title: "PTQTP: Post-Training Quantization to Trit-Planes for Large Language Models"
-  authors: "He Xiao, Runming Yang, Qingyao Yang, Wendong Xu, Zhen Li, Yupeng Su, Zhengwu Liu, Hongxia Yang, Ngai Wong"
-  venue: "arXiv 2025"
-  venue_full: "arXiv preprint"
-  year: 2025
-  first_author: false
-  tldr: "Decomposes weights into dual ternary trit-planes for multiplication-free, ultra-low-bit post-training quantization, up to 4.63x faster than FP16."
-  links:
-    paper: "https://arxiv.org/abs/2509.16989"
-    code: "https://github.com/HeXiao-55/PTQTP"
-
-- title: "Quantization Meets Reasoning: Exploring and Mitigating Degradation of Low-Bit LLMs in Mathematical Reasoning"
-  authors: "Zhen Li, Yupeng Su, Songmiao Wang, Runming Yang, Congkai Xie, Aofan Liu, Ming Li, Jiannong Cao, Yuan Xie, Ngai Wong, Hongxia Yang"
-  venue: "arXiv 2025"
-  venue_full: "arXiv preprint"
-  year: 2025
-  first_author: false
-  tldr: "Explores how low-bit quantization degrades mathematical reasoning in LLMs and proposes targeted recovery strategies."
-  links:
-    paper: "https://arxiv.org/abs/2505.11574"
-
 - title: "EdgeLLM: A Highly Efficient CPU-FPGA Heterogeneous Edge Accelerator for Large Language Models"
   authors: "Mingqiang Huang, Ao Shen, Kai Li, Haoxiang Peng, Boyu Li, Yupeng Su, Hao Yu"
+  track: codesign
   venue: "TCAS-I 2025"
   venue_full: "IEEE TCAS-I: Regular Papers"
   year: 2025
   first_author: false
-  tldr: "A CPU-FPGA heterogeneous accelerator delivering highly efficient large language model inference on the edge."
   links:
     paper: "https://doi.org/10.1109/TCSI.2025.3546256"
-
-- title: "APTQ: Attention-Aware Post-Training Mixed-Precision Quantization for Large Language Models"
-  authors: "Ziyi Guan, Hantao Huang, Yupeng Su, Hong Huang, Ngai Wong, Hao Yu"
-  venue: "DAC 2024"
-  venue_full: "ACM/IEEE DAC"
-  year: 2024
-  first_author: false
-  image: "/images/APTQ.jpg"
-  tldr: "First to account for the self-attention architecture during post-training quantization, combining mixed-precision via the Hessian matrix."
-  links:
-    paper: "https://doi.org/10.1145/3649329.3658498"
-    code: "https://github.com/EasonGZY/AutoAPTQ"

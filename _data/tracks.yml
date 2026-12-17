@@ -1,0 +1,21 @@
+# Efficient AI research tracks (shared by About pillars & Publications grouping)
+- id: training
+  name: "Efficient Training"
+  short: "Training"
+  layer: "soft"
+  desc: "Optimizers and low-precision training for LLM pre-training."
+- id: inference
+  name: "Efficient Inference"
+  short: "Inference"
+  layer: "soft"
+  desc: "Model compression via quantization and sparsity."
+- id: agents
+  name: "Efficient Reasoning & Agents"
+  short: "Reasoning & Agents"
+  layer: "soft"
+  desc: "Reducing compute, token, and memory overhead for reasoning and long-horizon agents."
+- id: codesign
+  name: "Edge Acceleration"
+  short: "Edge Acceleration"
+  layer: "hard"
+  desc: "Hardware-aware compression and accelerators for edge deployment."

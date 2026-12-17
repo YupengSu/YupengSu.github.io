@@ -5,11 +5,8 @@
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* Theme */
+  /* Theme (initial attribute is already applied inline in <head> to prevent FOUC) */
   var root = document.documentElement;
-  var stored = null;
-  try { stored = localStorage.getItem("theme"); } catch (e) {}
-  if (stored) root.setAttribute("data-theme", stored);
   var themeBtn = $("#themeToggle");
   if (themeBtn) themeBtn.addEventListener("click", function () {
     var cur = root.getAttribute("data-theme");
@@ -21,8 +18,13 @@
 
   /* Mobile menu */
   var navToggle = $("#navToggle"), navLinks = $("#navLinks");
-  if (navToggle) navToggle.addEventListener("click", function () { navLinks.classList.toggle("is-open"); });
-  $$("#navLinks a").forEach(function (a) { a.addEventListener("click", function () { navLinks.classList.remove("is-open"); }); });
+  function setMenu(open) {
+    if (!navLinks || !navToggle) return;
+    navLinks.classList.toggle("is-open", open);
+    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  if (navToggle) navToggle.addEventListener("click", function () { setMenu(!navLinks.classList.contains("is-open")); });
+  $$("#navLinks a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
 
   /* Sticky nav + back-to-top */
   var nav = $("#nav"), toTop = $("#toTop");
@@ -36,17 +38,18 @@
   /* Scroll-spy */
   var linkFor = {};
   $$("#navLinks a[href^='#']").forEach(function (a) { linkFor[a.getAttribute("href").slice(1)] = a; });
-  var sections = ["about", "news", "publications", "experience"].map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  var sections = ["about", "news", "publications", "experience", "education"].map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  function activateLink(id) {
+    var link = linkFor[id]; if (!link) return;
+    $$("#navLinks a").forEach(function (x) { x.classList.remove("is-active"); });
+    link.classList.add("is-active");
+  }
   if ("IntersectionObserver" in window && sections.length) {
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        var link = linkFor[en.target.id]; if (!link) return;
-        if (en.isIntersecting) {
-          $$("#navLinks a").forEach(function (x) { x.classList.remove("is-active"); });
-          link.classList.add("is-active");
-        }
+        if (en.isIntersecting) activateLink(en.target.id);
       });
-    }, { rootMargin: "-42% 0px -52% 0px", threshold: 0 });
+    }, { rootMargin: "-35% 0px -55% 0px", threshold: 0 });
     sections.forEach(function (s) { spy.observe(s); });
   }
 
@@ -100,15 +103,52 @@
     });
   }
 
-  /* Count-up */
+  /* Publication track filter + About pillar jump */
+  var pubSection = document.getElementById("publications");
+  var pubTabs = $$(".pub-tab"), pubGroups = $$(".pub-group");
+  function setTrack(track) {
+    var isAll = track === "all";
+    var first = true;
+    if (pubSection) {
+      pubSection.classList.toggle("pubs--all", isAll);
+      pubSection.classList.toggle("pubs--filtered", !isAll);
+    }
+    pubTabs.forEach(function (b) {
+      var on = b.getAttribute("data-track") === track;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    pubGroups.forEach(function (g) {
+      var gid = g.getAttribute("data-group");
+      var show = isAll ? true : (gid === track);
+      g.hidden = !show;
+      g.classList.toggle("is-first-shown", show && first);
+      if (show) {
+        first = false;
+        $$(".reveal", g).forEach(function (el) { el.classList.add("is-in"); });
+        $$(".pv", g).forEach(function (el) { el.classList.add("is-on"); });
+      }
+    });
+  }
+  pubTabs.forEach(function (b) {
+    b.addEventListener("click", function () { setTrack(b.getAttribute("data-track")); });
+  });
+  $$("[data-jump-track]").forEach(function (a) {
+    a.addEventListener("click", function () { setTrack(a.getAttribute("data-jump-track")); });
+  });
+
+  /* Smooth count-up from currently displayed value */
   function countUp(el, target) {
     target = parseInt(target, 10); if (isNaN(target)) return;
-    if (reduce) { el.textContent = target.toLocaleString(); return; }
-    var dur = 1000, start = null;
+    var from = parseInt((el.textContent || "").replace(/,/g, ""), 10);
+    if (isNaN(from) || from > target) from = 0;
+    if (reduce || from === target) { el.textContent = target.toLocaleString(); return; }
+    var dur = 700, start = null;
     function step(ts) {
       if (!start) start = ts;
       var p = Math.min((ts - start) / dur, 1);
-      el.textContent = Math.round((1 - Math.pow(1 - p, 3)) * target).toLocaleString();
+      var val = Math.round(from + (1 - Math.pow(1 - p, 3)) * (target - from));
+      el.textContent = val.toLocaleString();
       if (p < 1) requestAnimationFrame(step);
     }
     requestAnimationFrame(step);

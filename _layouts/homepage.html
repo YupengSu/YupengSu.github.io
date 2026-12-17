@@ -15,35 +15,42 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="{{ '/images/og-image.png' | absolute_url }}">
-  <script>document.documentElement.classList.add("js")</script>
+  <script>
+    document.documentElement.classList.add("js");
+    try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500..800;1,6..72,500&display=swap" rel="stylesheet">
   <!-- the title faces of the ReFold and LLM-Barber project pages, only the letters the Research cards use -->
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,144,600,40;1,144,300,40&family=Playfair+Display:ital,wght@0,700;0,800;1,700&text=ReFoldLMBarbe0123456789.%25%20%E2%88%92%E2%86%92&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ '/assets/css/homepage.css' | relative_url }}?v=7">
+  <link rel="stylesheet" href="{{ '/assets/css/homepage.css' | relative_url }}?v=10">
 </head>
 <body>
 
 {% assign a = site.author %}
 {% assign pubs = site.data.publications %}
+{% assign tracks = site.data.tracks %}
 
 <!-- ===== NAV ===== -->
 <header class="nav" id="nav">
   <div class="nav__wrap">
     <a href="#top" class="nav__brand">{{ a.name }}</a>
-    <button class="nav__toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
     <nav class="nav__links" id="navLinks">
       <a href="#about">About</a>
       <a href="#news">News</a>
       <a href="#publications">Publications</a>
       <a href="#experience">Experience</a>
-      <a class="nav__pdf" href="{{ a.cv | relative_url }}" target="_blank" rel="noopener">CV [PDF]</a>
+      <a href="#education">Education</a>
+      <a class="nav__pdf" href="{{ a.cv | relative_url }}" target="_blank" rel="noopener">CV <span aria-hidden="true">↗</span></a>
+    </nav>
+    <div class="nav__actions">
       <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">
         <svg class="ic-sun" viewBox="0 0 24 24" width="17" height="17"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><line x1="12" y1="2.5" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="21.5"/><line x1="2.5" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="21.5" y2="12"/><line x1="5.2" y1="5.2" x2="7" y2="7"/><line x1="17" y1="17" x2="18.8" y2="18.8"/><line x1="5.2" y1="18.8" x2="7" y2="17"/><line x1="17" y1="7" x2="18.8" y2="5.2"/></g></svg>
         <svg class="ic-moon" viewBox="0 0 24 24" width="17" height="17"><path fill="currentColor" d="M20 14.5A8 8 0 0 1 9.5 4a1 1 0 0 0-1.3-1.2A9.5 9.5 0 1 0 21.2 15.8 1 1 0 0 0 20 14.5z"/></svg>
       </button>
-    </nav>
+      <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
   </div>
 </header>
 
@@ -74,18 +81,36 @@
     <section class="section" id="about">
       <div class="section__head"><h2 class="section__title">About</h2></div>
       <div class="prose reveal">
-        <p class="lead">I make large language models cheaper to train, to serve, and to run as agents.</p>
+        <p class="lead">My research focuses on Efficient AI across LLM training, inference, agents, and edge acceleration.</p>
         <p>
           I am a Ph.D. student in Computer Science at the University of California, Santa Barbara (UCSB),
           advised by <a href="https://web.ece.ucsb.edu/~zhengzhang/" target="_blank" rel="noopener">Prof. Zheng Zhang</a>. Before that I received my B.Eng. in Microelectronics from the Southern
           University of Science and Technology (SUSTech), advised by <a href="https://www.sustech.edu.cn/en/faculties/yuhao.html" target="_blank" rel="noopener">Prof. Hao Yu</a>.
         </p>
-        <p>
-          My research is on efficient large language models: the Muon optimizer family and its low-bit states
-          for pre-training, quantization and sparsity for inference, and the context that long-horizon agents
-          carry. I also enjoy bridging machine learning and hardware, from GPU/FPGA kernels to compiler
-          co-design for edge AI.
-        </p>
+
+        <div class="pillars" aria-label="Research directions">
+          <div class="pillars__band">
+            <span class="pillars__eyebrow">Algorithm &amp; Systems</span>
+            <div class="pillars__grid">
+              {% for t in tracks %}{% if t.layer == "soft" %}
+              <a class="pillar" href="#publications" data-jump-track="{{ t.id }}">
+                <span class="pillar__name">{{ t.name }}</span>
+                <span class="pillar__desc">{{ t.desc }}</span>
+              </a>
+              {% endif %}{% endfor %}
+            </div>
+          </div>
+          {% for t in tracks %}{% if t.layer == "hard" %}
+          <div class="pillars__band pillars__band--hard">
+            <span class="pillars__eyebrow">HW/SW Co-design</span>
+            <a class="pillar pillar--hard" href="#publications" data-jump-track="{{ t.id }}">
+              <span class="pillar__name">{{ t.name }}</span>
+              <span class="pillar__desc">{{ t.desc }}</span>
+            </a>
+          </div>
+          {% endif %}{% endfor %}
+        </div>
+
         <p class="hire">
           <strong>I am actively looking for 2027 research internships on efficient LLM training, inference and
           agents</strong> (summer or during the semester). Feel free to reach out at <a href="mailto:{{ a.email }}">{{ a.email }}</a>.
@@ -106,87 +131,167 @@
       </ol>
     </section>
 
-    <section class="section" id="publications">
+    <section class="section pubs--all" id="publications">
       <div class="section__head">
         <h2 class="section__title">Publications</h2>
         <a class="shield" href="{{ a.googlescholar }}" target="_blank" rel="noopener" title="View Google Scholar profile">
-          <span class="shield__k">citations</span><span class="shield__v" id="total-cite">245</span>
+          <span class="shield__k">citations</span><span class="shield__v" id="total-cite">394</span>
         </a>
       </div>
-      <p class="section__note"><span class="star">★</span> first author<span class="dot">·</span>* equal contribution</p>
-      <ul class="pub-list reveal">
-        {%- comment -%} papers with a project-page preview first, then the rest; each group newest first {%- endcomment -%}
-        {%- assign order = "" -%}
-        {%- for p in pubs -%}{%- if p.preview -%}{%- if order != "" -%}{%- assign order = order | append: "," -%}{%- endif -%}{%- assign order = order | append: forloop.index0 -%}{%- endif -%}{%- endfor -%}
-        {%- for p in pubs -%}{%- unless p.preview -%}{%- if order != "" -%}{%- assign order = order | append: "," -%}{%- endif -%}{%- assign order = order | append: forloop.index0 -%}{%- endunless -%}{%- endfor -%}
-        {%- assign order = order | split: "," %}
-        {% for i in order %}
-        {%- assign k = i | plus: 0 -%}
-        {%- assign p = pubs[k] -%}
-        {%- assign pdf = p.links.pdf -%}
-        {%- unless pdf -%}{%- if p.links.paper contains 'arxiv.org/abs/' -%}{%- assign pdf = p.links.paper | replace: '/abs/', '/pdf/' -%}{%- else -%}{%- assign pdf = p.links.paper -%}{%- endif -%}{%- endunless -%}
-        <li class="pub{% if p.first_author %} pub--first{% endif %}{% if p.preview %} pub--pv{% endif %}">
-          {%- if p.preview %}
-          {%- if p.links.project -%}{%- assign go = p.links.project -%}{%- assign go_label = "project page" -%}{%- else -%}{%- assign go = p.links.paper -%}{%- assign go_label = "paper" -%}{%- endif %}
-          <a class="pv pv--{{ p.preview }}" href="{{ go }}" target="_blank" rel="noopener" aria-label="{{ p.title | split: ':' | first }} {{ go_label }}">
-            <span class="pub__badge pv__badge" title="{{ p.venue_full }}">{{ p.venue }}</span>
-            {%- case p.preview -%}
-            {%- when "muonq" %}
-            <span class="pv__mark">Muon<span class="q">Q</span></span>
-            <svg class="pv__ruler" viewBox="0 0 380 30" aria-hidden="true"><line class="base" x1="2" y1="24" x2="378" y2="24"/>{% assign dx = "0,25.65,38.73,42.28,38.63,29.54,16.34,0,-16.34,-29.54,-38.63,-42.28,-38.73,-25.65,0" | split: "," %}{% for d in dx %}{% assign x = forloop.index0 | times: 26 | plus: 8 %}<line class="tk{% if forloop.index0 == 7 %} z{% endif %}" x1="{{ x }}" x2="{{ x }}" y1="{% if forloop.index0 == 7 %}3{% else %}12{% endif %}" y2="24" style="--dx:{{ d }}px"/>{% endfor %}</svg>
-            {%- when "barber" %}
-            <span class="pv__mark">LLM<span class="dash" aria-hidden="true"></span><i>Barber</i></span>
-            {%- when "refold" %}
-            <span class="pv__mark"><span class="re">Re</span>Fold</span>
-            <span class="pv__strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-            {%- endcase %}
-          </a>
-          {%- else %}
-          <span class="pub__badge" title="{{ p.venue_full }}">{{ p.venue }}</span>
-          {%- endif %}
-          <div class="pub__main">
-            <p class="pub__title">{% if p.first_author %}<span class="star" title="First author">★</span> {% endif %}{% if p.links.paper %}<a href="{{ p.links.paper }}" target="_blank" rel="noopener">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</p>
-            <p class="pub__authors">{{ p.authors | replace: 'Yupeng Su', '<strong>Yupeng Su</strong>' }}</p>
-            <p class="pub__meta">{% if p.award %}<span class="pub__tag pub__tag--award">{{ p.award }}</span>{% endif %}{% if p.status %}<span class="pub__tag">{{ p.status }}</span>{% endif %}{% if pdf %}<a href="{{ pdf }}" target="_blank" rel="noopener">Paper</a>{% endif %}{% if p.links.code %}<a href="{{ p.links.code }}" target="_blank" rel="noopener">Code</a>{% endif %}{% if p.links.project %}<a href="{{ p.links.project }}" target="_blank" rel="noopener">Project</a>{% endif %}</p>
+      <div class="pub-tabs" role="group" aria-label="Filter publications by track">
+        <button class="pub-tab is-active" type="button" data-track="all" aria-pressed="true">All <span class="pub-tab__n">{{ pubs.size }}</span></button>
+        {% for t in tracks %}
+        {%- assign cnt = pubs | where: "track", t.id | size -%}
+        <button class="pub-tab" type="button" data-track="{{ t.id }}" aria-pressed="false">{{ t.short }} <span class="pub-tab__n">{{ cnt }}</span></button>
+        {% endfor %}
+      </div>
+
+      {% assign pubs_by_year = pubs | sort: "year" | reverse %}
+      <div class="pub-group is-first-shown" id="pub-selected" data-group="selected">
+        <div class="pub-group__head">
+          <h3 class="pub-group__title">Selected</h3>
+        </div>
+        <ul class="pub-list reveal">
+          {% for p in pubs_by_year %}{% if p.preview %}
+          {%- assign pdf = p.links.pdf -%}
+          {%- unless pdf -%}{%- if p.links.paper contains 'arxiv.org/abs/' -%}{%- assign pdf = p.links.paper | replace: '/abs/', '/pdf/' -%}{%- else -%}{%- assign pdf = p.links.paper -%}{%- endif -%}{%- endunless -%}
+          {%- assign ptrack = tracks | where: "id", p.track | first -%}
+          <li class="pub{% if p.first_author %} pub--first{% endif %} pub--pv">
+            {%- if p.links.project -%}{%- assign go = p.links.project -%}{%- assign go_label = "project page" -%}{%- else -%}{%- assign go = p.links.paper -%}{%- assign go_label = "paper" -%}{%- endif %}
+            <a class="pv pv--{{ p.preview }}" href="{{ go }}" target="_blank" rel="noopener" aria-label="{{ p.title | split: ':' | first }} {{ go_label }}">
+              <span class="pub__badge pv__badge" title="{{ p.venue_full }}">{{ p.venue }}</span>
+              {%- case p.preview -%}
+              {%- when "muonq" %}
+              <span class="pv__mark">Muon<span class="q">Q</span></span>
+              <svg class="pv__ruler" viewBox="0 0 380 30" aria-hidden="true"><line class="base" x1="2" y1="24" x2="378" y2="24"/>{% assign dx = "0,25.65,38.73,42.28,38.63,29.54,16.34,0,-16.34,-29.54,-38.63,-42.28,-38.73,-25.65,0" | split: "," %}{% for d in dx %}{% assign x = forloop.index0 | times: 26 | plus: 8 %}<line class="tk{% if forloop.index0 == 7 %} z{% endif %}" x1="{{ x }}" x2="{{ x }}" y1="{% if forloop.index0 == 7 %}3{% else %}12{% endif %}" y2="24" style="--dx:{{ d }}px"/>{% endfor %}</svg>
+              {%- when "barber" %}
+              <span class="pv__mark">LLM<span class="dash" aria-hidden="true"></span><i>Barber</i></span>
+              {%- when "refold" %}
+              <span class="pv__mark"><span class="re">Re</span>Fold</span>
+              <span class="pv__strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              {%- endcase %}
+            </a>
+            <div class="pub__main">
+              <p class="pub__title">{% if p.links.paper %}<a href="{{ p.links.paper }}" target="_blank" rel="noopener">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</p>
+              <p class="pub__authors">{{ p.authors | replace: 'Yupeng Su', '<strong>Yupeng Su</strong>' }}</p>
+              <p class="pub__meta">{% if ptrack %}<span class="pub__track">{{ ptrack.short }}</span>{% endif %}{% if p.award %}<span class="pub__tag pub__tag--award">{{ p.award }}</span>{% endif %}{% if p.status %}<span class="pub__tag">{{ p.status }}</span>{% endif %}{% if pdf %}<a href="{{ pdf }}" target="_blank" rel="noopener">Paper</a>{% endif %}{% if p.links.code %}<a href="{{ p.links.code }}" target="_blank" rel="noopener">Code</a>{% endif %}{% if p.links.project %}<a href="{{ p.links.project }}" target="_blank" rel="noopener">Project</a>{% endif %}</p>
+            </div>
+          </li>
+          {% endif %}{% endfor %}
+        </ul>
+      </div>
+
+      {% for t in tracks %}
+      {%- assign group_pubs = pubs | where: "track", t.id -%}
+      <div class="pub-group" id="pub-{{ t.id }}" data-group="{{ t.id }}">
+        <div class="pub-group__head">
+          <h3 class="pub-group__title">{{ t.name }}</h3>
+        </div>
+        <ul class="pub-list reveal">
+          {% for p in group_pubs %}
+          {%- assign pdf = p.links.pdf -%}
+          {%- unless pdf -%}{%- if p.links.paper contains 'arxiv.org/abs/' -%}{%- assign pdf = p.links.paper | replace: '/abs/', '/pdf/' -%}{%- else -%}{%- assign pdf = p.links.paper -%}{%- endif -%}{%- endunless -%}
+          <li class="pub{% if p.first_author %} pub--first{% endif %}{% if p.preview %} pub--pv pub--dup{% endif %}">
+            {%- if p.preview %}
+            {%- if p.links.project -%}{%- assign go = p.links.project -%}{%- assign go_label = "project page" -%}{%- else -%}{%- assign go = p.links.paper -%}{%- assign go_label = "paper" -%}{%- endif %}
+            <a class="pv pv--{{ p.preview }}" href="{{ go }}" target="_blank" rel="noopener" aria-label="{{ p.title | split: ':' | first }} {{ go_label }}">
+              <span class="pub__badge pv__badge" title="{{ p.venue_full }}">{{ p.venue }}</span>
+              {%- case p.preview -%}
+              {%- when "muonq" %}
+              <span class="pv__mark">Muon<span class="q">Q</span></span>
+              <svg class="pv__ruler" viewBox="0 0 380 30" aria-hidden="true"><line class="base" x1="2" y1="24" x2="378" y2="24"/>{% assign dx = "0,25.65,38.73,42.28,38.63,29.54,16.34,0,-16.34,-29.54,-38.63,-42.28,-38.73,-25.65,0" | split: "," %}{% for d in dx %}{% assign x = forloop.index0 | times: 26 | plus: 8 %}<line class="tk{% if forloop.index0 == 7 %} z{% endif %}" x1="{{ x }}" x2="{{ x }}" y1="{% if forloop.index0 == 7 %}3{% else %}12{% endif %}" y2="24" style="--dx:{{ d }}px"/>{% endfor %}</svg>
+              {%- when "barber" %}
+              <span class="pv__mark">LLM<span class="dash" aria-hidden="true"></span><i>Barber</i></span>
+              {%- when "refold" %}
+              <span class="pv__mark"><span class="re">Re</span>Fold</span>
+              <span class="pv__strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              {%- endcase %}
+            </a>
+            {%- else %}
+            <span class="pub__badge" title="{{ p.venue_full }}">{{ p.venue }}</span>
+            {%- endif %}
+            <div class="pub__main">
+              <p class="pub__title">{% if p.links.paper %}<a href="{{ p.links.paper }}" target="_blank" rel="noopener">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</p>
+              <p class="pub__authors">{{ p.authors | replace: 'Yupeng Su', '<strong>Yupeng Su</strong>' }}</p>
+              <p class="pub__meta">{% if p.award %}<span class="pub__tag pub__tag--award">{{ p.award }}</span>{% endif %}{% if p.status %}<span class="pub__tag">{{ p.status }}</span>{% endif %}{% if pdf %}<a href="{{ pdf }}" target="_blank" rel="noopener">Paper</a>{% endif %}{% if p.links.code %}<a href="{{ p.links.code }}" target="_blank" rel="noopener">Code</a>{% endif %}{% if p.links.project %}<a href="{{ p.links.project }}" target="_blank" rel="noopener">Project</a>{% endif %}</p>
+            </div>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </section>
+
+    <section class="section" id="experience">
+      <div class="section__head"><h2 class="section__title">Experience</h2></div>
+      <ul class="org-list reveal">
+        {% for e in site.data.timeline.experience %}
+        {% if e.roles and e.roles.size > 0 %}
+        <li class="org-item org-item--group">
+          <div class="org-item__logo">
+            {% if e.logo %}<img src="{{ e.logo | relative_url }}" alt="{{ e.org }}">{% endif %}
+          </div>
+          <div class="org-item__body">
+            <h3 class="org-item__head">{{ e.org }}</h3>
+            {% if e.location and e.location != "" %}<p class="org-item__loc">{{ e.location }}</p>{% endif %}
+          </div>
+          <ul class="org-roles">
+            {% for r in e.roles %}
+            <li class="org-role">
+              <span class="org-role__rail" aria-hidden="true"></span>
+              <div class="org-item__body">
+                <div class="org-item__top">
+                  <h4 class="org-role__title">{{ r.title }}</h4>
+                  <span class="org-item__period">{{ r.period }}</span>
+                </div>
+                {% if r.note and r.note != "" %}<p class="org-item__desc">{{ r.note }}</p>{% endif %}
+              </div>
+            </li>
+            {% endfor %}
+          </ul>
+        </li>
+        {% else %}
+        <li class="org-item">
+          <div class="org-item__logo">
+            {% if e.logo %}<img src="{{ e.logo | relative_url }}" alt="{{ e.org }}">{% endif %}
+          </div>
+          <div class="org-item__body">
+            <div class="org-item__top">
+              <h3 class="org-item__head">{{ e.title }}</h3>
+              <span class="org-item__period">{{ e.period }}</span>
+            </div>
+            <p class="org-item__sub">{{ e.org }}</p>
+            {% if e.location and e.location != "" %}<p class="org-item__loc">{{ e.location }}</p>{% endif %}
+            {% if e.note and e.note != "" %}<p class="org-item__desc">{{ e.note }}</p>{% endif %}
+            {% if e.highlights and e.highlights.size > 0 %}
+            <ul class="org-item__bullets">
+              {% for h in e.highlights %}<li>{{ h }}</li>{% endfor %}
+            </ul>
+            {% endif %}
           </div>
         </li>
+        {% endif %}
         {% endfor %}
       </ul>
     </section>
 
-    <section class="section" id="experience">
-      <div class="section__head"><h2 class="section__title">Education &amp; Experience</h2></div>
-      <div class="two-col reveal">
-        <div>
-          <h3 class="col__head">🎓 Education</h3>
-          {% for e in site.data.timeline.education %}
-          <div class="entry">
-            <span class="entry__period">{{ e.period }}</span>
-            <span class="entry__title">{{ e.title }}</span>
-            <span class="entry__org">{{ e.org }}</span>
-            {% if e.note != "" %}<span class="entry__note">{{ e.note }}</span>{% endif %}
+    <section class="section" id="education">
+      <div class="section__head"><h2 class="section__title">Education</h2></div>
+      <ul class="org-list reveal">
+        {% for e in site.data.timeline.education %}
+        <li class="org-item">
+          <div class="org-item__logo">
+            {% if e.logo %}<img src="{{ e.logo | relative_url }}" alt="{{ e.org }}">{% endif %}
           </div>
-          {% endfor %}
-        </div>
-        <div>
-          <h3 class="col__head">💻 Experience</h3>
-          {% for e in site.data.timeline.experience %}
-          <div class="entry">
-            <span class="entry__period">{{ e.period }}</span>
-            <span class="entry__title">{{ e.title }}</span>
-            <span class="entry__org">{{ e.org }}</span>
-            {% if e.note != "" %}<span class="entry__note">{{ e.note }}</span>{% endif %}
+          <div class="org-item__body">
+            <div class="org-item__top">
+              <h3 class="org-item__head">{{ e.org }}</h3>
+              <span class="org-item__period">{{ e.period }}</span>
+            </div>
+            <p class="org-item__sub">{{ e.title }}</p>
+            {% if e.note and e.note != "" %}<p class="org-item__note">{{ e.note }}</p>{% endif %}
           </div>
-          {% endfor %}
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="projects">
-      <div class="section__head"><h2 class="section__title">Earlier projects</h2></div>
-      <ul class="minis reveal">
-        {% for pr in site.data.projects %}
-        <li><a class="minis__name" href="{{ pr.link }}" target="_blank" rel="noopener">{{ pr.name }}</a><span class="minis__meta">{{ pr.meta }}{% if pr.authors contains ',' %} · {{ pr.authors | replace: 'Yupeng Su', '<strong>Yupeng Su</strong>' }}{% endif %}</span></li>
+        </li>
         {% endfor %}
       </ul>
     </section>
@@ -212,7 +317,7 @@
 <button class="totop" id="toTop" aria-label="Back to top">↑</button>
 
 <script>window.SITE = { repo: "{{ site.repository }}", useCdn: {{ site.google_scholar_stats_use_cdn | default: false }} };</script>
-<script src="{{ '/assets/js/homepage.js' | relative_url }}?v=7"></script>
+<script src="{{ '/assets/js/homepage.js' | relative_url }}?v=10"></script>
 {% include analytics.html %}
 </body>
 </html>

@@ -7,7 +7,7 @@
 
 # Site Settings
 title                    : "Yupeng Su · UC Santa Barbara"
-description              : "Ph.D. student at UC Santa Barbara working on efficient large language models: low-bit optimizers, quantization and sparsity, and LLM agents."
+description              : "Ph.D. student at UC Santa Barbara working on Efficient AI across LLM training, inference, agents, and edge acceleration."
 url                      : "https://yupengsu.github.io"
 repository               : "YupengSu/YupengSu.github.io"
 # false -> fetch citation JSON from raw.githubusercontent (updates within minutes).
@@ -71,6 +71,10 @@ include:
   - _pages
   - files
 exclude:
+  - cv/personal-cv-v1.pdf
+  - cv/personal-cv-v2.pdf
+  - cv/personal-cv-v3.pdf
+  - cv/personal-cv-v4.pdf
   - docs
   - google_scholar_crawler
   - "*.sublime-project"
@@ -142,7 +146,7 @@ sass:
 
 # Outputting
 permalink: /:categories/:title/
-timezone: Asia/Shanghai # http://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+timezone: America/Los_Angeles # http://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 
 
 # Plugins
